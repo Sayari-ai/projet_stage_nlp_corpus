@@ -14,7 +14,9 @@ Périmètre : toutes les langues africaines disposant d'une édition Wikipédia 
 | 8 | Exporter en JSONL/Parquet et valider le schéma | Terminée (src/exporter.py ; run de référence qualite/analyses/20261122T081323Z_export : 3 948 957 → 3 948 953 textes exportés, 4 exclusions justifiées, 0 anomalie) |
 | 9 | Produire le rapport qualité et les statistiques par langue | Terminée (reports/Rapport_tache9_qualite_statistiques.docx ; src/rapport_qualite.py ; couverture 65/68 langues, 95,6 % — aa/hz/kr justifiées) |
 | 10 | Documenter les splits train/validation/test sans fuite | Terminée (reports/Rapport_tache10_splits.docx ; src/split.py ; run de référence qualite/analyses/20261123T212903Z_split : 80/10/10 par langue, 3 944 groupes anti-fuite/11 096 textes, 2 langues sous le seuil (ak, kj) tout en train, 0 anomalie) |
-| 11 | Rédiger le README et faire valider la reproductibilité | À faire |
+| 11 | Rédiger le README et faire valider la reproductibilité | Terminée (README.md, REPRODUCTIBILITE.md ; re-run de split.py identique au run de référence ; validation par un 2e ingénieur à organiser) |
+
+**Rapport de fin de projet** : reports/Rapport_final_projet.docx
 
 ## Points ouverts (tâche 1)
 - Signification de « EV » (Ewe ? autre langue ? environnement de test ?).

@@ -18,11 +18,11 @@ Ce document guide un **2e ingénieur** pour reproduire le pipeline de bout en bo
 
 ## Parcours d'exécution : de la tâche 1 à la livraison
 
-### Tâche 1 — Inventorier les langues et ressources Wikimedia
+### Tâche 1: Inventorier les langues et ressources Wikimedia
 
 - **Notebook** : `notebooks/inventaire_wikimedia.ipynb`
 - **Pourquoi** : lister toutes les éditions Wikipédia africaines disponibles (articles, dumps/API), poser le périmètre linguistique du projet.
-- **Entrées** : aucune donnée du projet — interroge directement l'API Wikimedia (liste des wikis).
+- **Entrées** : aucune donnée du projet interroge directement l'API Wikimedia (liste des wikis).
 - **Sortie** : `data/processed/inventaire/<run>/` (une ligne par édition, échantillon d'articles) ; `reports/Rapport_inventaire_tache1.docx`.
 
 ### Tâche 2: Définir le schéma de document et les critères d'acceptation
@@ -59,7 +59,7 @@ python src/collecter.py --langues ha   # recollecte seulement le haoussa ; le re
 python src/collecter.py --tout         # recollecte tout (comportement par défaut, inchangé)
 ```
 
-**Ajouter une langue hors des 69 actuelles** : le pipeline refuse toute langue absente de `config.yaml` - `scope.editions.incluses` (« Langue(s) hors périmètre »). Il faut d'abord l'y ajouter, puis la collecter — les autres langues restent inchangées (reprises telles quelles).
+**Ajouter une langue hors des 69 actuelles** : le pipeline refuse toute langue absente de `config.yaml` - `scope.editions.incluses` (« Langue(s) hors périmètre »). Il faut d'abord l'y ajouter, puis la collecter les autres langues restent inchangées (reprises telles quelles).
 
 ```yaml
 # config/config.yaml
@@ -143,6 +143,6 @@ Penser aussi à l'ajouter dans l'inventaire des langues (tâche 1) et le registr
 
 ## Limites à connaître
 
-- Un run complet dépend de la disponibilité des dumps à la date figée (`dump_date`) : Wikimedia ne garde en ligne que les dumps récents. Si la date de référence n'est plus disponible, en choisir une plus récente sur https://dumps.wikimedia.org — le corpus obtenu sera alors différent (pages modifiées/supprimées entretemps).
+- Un run complet dépend de la disponibilité des dumps à la date figée (`dump_date`) : Wikimedia ne garde en ligne que les dumps récents. Si la date de référence n'est plus disponible, en choisir une plus récente sur https://dumps.wikimedia.org le corpus obtenu sera alors différent (pages modifiées/supprimées entretemps).
 - L'échantillon français est un tirage aléatoire : un nouveau run tire un nouvel échantillon (la liste d'origine n'est pas conservée) seul son volume (≈100 000 articles) est reproductible, pas son contenu exact.
 - Les pages lues via l'API (page affichée, pour les articles faits de modèles) sont relues dans leur état du jour : leur texte peut légèrement différer d'un run à l'autre.
