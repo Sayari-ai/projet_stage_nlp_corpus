@@ -116,6 +116,18 @@ Penser aussi à l'ajouter dans l'inventaire des langues (tâche 1) et le registr
 
 - **Pas de notebook** : ce document, plus la démonstration de re-run (section suivante).
 
+### Publication : afficher train / validation / test sur Hugging Face
+
+- **Notebook** : `notebooks/publier_hf.ipynb`, à ouvrir dans Google Colab (même code en script : `src/publier_hf.py`).
+- **Pourquoi** : sur Hugging Face, le split n'est qu'un champ de `provenance/<code>.jsonl` ; le Dataset Viewer ne crée des onglets qu'à partir des noms de fichiers. Ce notebook crée donc un fichier par split.
+- **Ce qu'il fait** : pour chaque langue, il télécharge `corpus/<code>.jsonl` et `provenance/<code>.jsonl` depuis le dataset `Sayari-ai/AfricanLanguagesCorpusfinal_v1`, vérifie que chaque texte correspond à sa provenance (SHA-256), écrit `data/train/<code>.parquet`, `data/validation/<code>.parquet` et `data/test/<code>.parquet` (texte + provenance), les renvoie sur le dataset et déclare les onglets dans le README du dataset (sous-ensemble « default » pour toutes les langues + un sous-ensemble par langue). `corpus/` et `provenance/` ne sont pas modifiés.
+- **Prérequis** : dataset **public** (sinon pas d'aperçu) ; connexion avec un compte ayant les droits d'écriture sur Sayari-ai.
+- **Exemple** :
+  ```python
+  main([])                         # toutes les langues
+  main(["--langues", "ha", "yo"])  # seulement ces langues
+  ```
+
 ## Démonstration de re-run (KPI tâche 11)
 
 1. **Rejouer une étape déterministe seule** (rapide, pas de téléchargement) : `python src/split.py` sur les données déjà en place. Comparer le `bilan.json` produit au run de référence (`20261123T212903Z_split`) totaux et nombre de groupes anti-fuite doivent être identiques (attribution par hachage, reproductible à l'identique).
